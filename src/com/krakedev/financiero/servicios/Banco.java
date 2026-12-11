@@ -49,4 +49,23 @@ public class Banco {
 			return false;
 		}
 	}
+	
+	public boolean transferir(double monto, Cuenta origen, Cuenta destino) {
+		if (origen == null || destino == null || origen == destino) {
+			return false;
+		}
+
+		boolean retiroExitoso = retirar(monto, origen);
+		if (!retiroExitoso) {
+			return false;
+		}
+
+		boolean depositoExitoso = depositar(monto, destino);
+		if (!depositoExitoso) {
+			depositar(monto, origen);
+			return false;
+		}
+
+		return true;
+	}
 }
